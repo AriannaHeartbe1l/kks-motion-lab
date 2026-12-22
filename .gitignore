@@ -27,3 +27,11 @@ local/
 out/
 private/
 .env*
+!/START_HERE.md
+!/AGENTS.md
+!/KKS-Motion-Lab.html
+!/web/*.js
+!/web/*.html
+!/web/*.css
+!/tools/*.py
+!/tests/*.js

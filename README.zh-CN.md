@@ -1,5 +1,7 @@
 # KKS Motion Lab
 
+**[直接把这份免安装工作流发给你的 Agent](START_HERE.md)**　·　[下载主分支 ZIP](https://github.com/AriannaHeartbe1l/kks-motion-lab/archive/refs/heads/main.zip)
+
 [English](README.md) · [glm 1.2.10 发行页](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [安装与回退](docs/glm.md)
 
 定位服装穿模发生的原帧，比较改动前后的模型，再把需要复看的部位和帧号带回恋活 Sunshine 本体。

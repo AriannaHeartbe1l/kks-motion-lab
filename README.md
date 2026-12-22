@@ -1,5 +1,7 @@
 # KKS Motion Lab
 
+**[Start with an agent-ready brief](START_HERE.md)** · [Download the repository](https://github.com/AriannaHeartbe1l/kks-motion-lab/archive/refs/heads/main.zip)
+
 [简体中文](README.zh-CN.md) · [glm 1.2.10 for Windows](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [Setup and rollback](docs/glm.md)
 
 Find the original animation frames where a garment crosses a second surface. Compare a revision with its baseline, check the motion data that drove it, and take a short list of frames back to Koikatsu Sunshine.

@@ -12,7 +12,11 @@
 
 > 请阅读 https://github.com/AriannaHeartbe1l/kks-motion-lab/blob/main/START_HERE.md ，按这套流程做我的角色。保留参考图的眼型、发型和服装配色，先出正面、斜侧、侧面的头部方案，再做比例初模。重点检查抬膝、转身和换装恢复。给我中间结果，注明还没有做过的实机检查。
 
-只需任务书时读到这里即可。下面是角色包和需要处理真实文件时可用的工具。
+| 你手上的材料 | Agent 应从哪里开始 |
+| --- | --- |
+| 一句话、单张图、三视图或现成模型 | [选制作路线，拆出脸、比例、服装与骨架](docs/modeling.md) |
+| 已有初模，准备检查穿模 | [按动作 ID 和原帧复查](docs/motions.md) |
+| 已经进游戏，出现身体错位、衣片漂移或回正失败 | [本体复验与 16 步换装检查](docs/review.md) · [空白复查表](examples/review.csv) |
 
 **找角色卡请下载 [glm 1.2.10 完整安装包](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip)**。内含长短裙两套服装、角色卡和五个配套插件。外部依赖见[安装说明](docs/glm.md)。
 

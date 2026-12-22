@@ -8,6 +8,12 @@ Find the original animation frames where a garment crosses a second surface. Com
 
 **Looking for the character?** [Download glm 1.2.10](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip). The player ZIP contains the card and five matching plugins. The [setup guide](docs/glm.md) lists the external dependencies.
 
+## Production workflow
+
+[Character setup](docs/modeling.md) · [Motion checks](docs/motions.md) · [In-game regression plan](docs/review.md) · [Review CSV](examples/review.csv)
+
+The detailed workflow is in Simplified Chinese. Ask your agent to follow the brief in your preferred language. A description or one reference image is enough to plan the first pass. Additional tools depend on the target format.
+
 ## Motion library
 
 [Eight authored test motions](examples/qc) · [Frame guide and commands](docs/motions.md) · [KCP1 reader and writer](kks_motion_lab/library.py)

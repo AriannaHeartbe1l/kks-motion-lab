@@ -1,0 +1,9 @@
+revision,outfit,clip,original_frame,fps,stage,body,part,camera,evidence,expected,observed,status,next_step
+v001,A,breath,0,30,planned,unverified,collar,front,plan,stable,,pending,compare_rest
+v001,A,knee_left,30,30,planned,unverified,hem,front,plan,clearance,,pending,inspect_return
+v001,A,knee_right,30,30,planned,unverified,hem,front,plan,clearance,,pending,inspect_return
+v001,A,squat,30,30,planned,unverified,waist,side,plan,attached,,pending,reload_while_bent
+v001,A,reach,30,30,planned,unverified,sleeve,front,plan,clearance,,pending,lower_arms
+v001,A,twist,45,30,planned,unverified,waist,rear,plan,attached,,pending,compare_sides
+v001,A,turn_stop,16,30,planned,unverified,hair,rear,plan,settle,,pending,replay_to_rest
+v001,A,walk,60,30,planned,unverified,foot,side,plan,continuous,,pending,check_loop_seam

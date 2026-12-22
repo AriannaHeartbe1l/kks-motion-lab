@@ -1,0 +1,3 @@
+{"schema":"kk-pose-1","actionId":"fold","stage":"clip","space":"local","fps":30,"bones":[{"name":"root","parent":-1,"path":"root"},{"name":"tip","parent":0,"path":"root/tip"}],"frames":[{"frame":0,"time":0.0,"localPosition":[[0,0,0],[0,1,0]],"localRotation":[[0,0,0,1],[0,0,0,1]],"localScale":[[1,1,1],[1,1,1]]},
+{"frame":7,"time":0.23333333333333334,"localPosition":[[0,0,0],[0,1,0]],"localRotation":[[0,0,0,1],[0,0,0,1]],"localScale":[[1,1,1],[1,1,1]]},
+{"frame":15,"time":0.5,"localPosition":[[0,0,0],[0,1,0]],"localRotation":[[0,0,0,1],[0,0,0,1]],"localScale":[[1,1,1],[1,1,1]]}]}

@@ -1,17 +1,50 @@
 # KKS Motion Lab
 
-[简体中文](README.zh-CN.md) · [glm 1.2.10 for Windows](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [Installation](docs/glm.md)
+[简体中文](README.zh-CN.md) · [glm 1.2.10 for Windows](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [Setup and rollback](docs/glm.md)
 
-An offline toolkit for reviewing Koikatsu Sunshine characters, from initial rigging to motion checks and in-game retesting.
+Find the original animation frames where a garment crosses a second surface. Compare a revision with its baseline, check the motion data that drove it, and take a short list of frames back to Koikatsu Sunshine.
 
-## glm 1.2.10
+**Looking for the character?** [Download glm 1.2.10](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip). The player ZIP contains the card and five matching plugins. The [setup guide](docs/glm.md) lists the external dependencies.
 
-Download the [complete player ZIP](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip) for the character card, long and short outfits and five matching plugins. Read the [setup and rollback guide](docs/glm.md) first.
+## Try a regression in 30 seconds
 
-To check a downloaded file locally with Python 3.11 or newer, run the following from the source tree.
+Clone or download this repository. From its root, run these commands with Python 3.11 or newer. The core uses only the standard library.
 
 ```sh
-python adapters/verify_glm.py glm-KKS-1.2.10-3D.zip
+python -m kks_motion_lab demo --html review.html
+python -m kks_motion_lab compare examples/before.json examples/after.json
 ```
 
-The [MIT license](LICENSE) covers the tool source and documentation. The separately distributed character package and third-party dependencies are outside that grant.
+| Source frame | Before | After | What to inspect |
+| ---: | ---: | ---: | --- |
+| 7 | 2 | 0 | The initial fold clears |
+| 15 | 12 | 0 | The previous peak clears |
+| 28 | 0 | 1 | A new crossing appears during recovery |
+
+Open `review.html` locally. The comparison checks each sampled frame separately. A lower total can hide a new defect. The five sampled frames in this example are synthetic.
+
+## Tools
+
+| Task | Entry point |
+| --- | --- |
+| Check a local motion library | [KCP1 index, reference pose, bindings and shard validation](kks_motion_lab/pack.py) |
+| Align a runtime capture | [Bone paths, original times and quaternion sign handling](kks_motion_lab/pose.py) |
+| Export two deformed surfaces | [Blender adapter](adapters/blender_export.py) |
+| Locate crossings | [Refitted triangle trees](kks_motion_lab/geometry.py) and [frame comparisons](kks_motion_lab/scan.py) |
+| Review results | [Offline HTML report](kks_motion_lab/report.py) · [Examples](examples/README.md) |
+| Check the player download | [glm integrity checker](adapters/verify_glm.py) |
+
+```sh
+python -m kks_motion_lab scan examples/before.json --json
+python -m kks_motion_lab align examples/clip.json examples/capture.json --out aligned.json
+python -m kks_motion_lab pack PATH_TO_LIBRARY --deep
+python -m unittest discover -s tests
+```
+
+The `pack` command reads a local KCP1 directory. Game and mod motions are not bundled. See [examples](examples/README.md) for the formats and Blender command.
+
+## Interpretation
+
+Use the main game for visual acceptance. Studio is an additional view. Test the character's own outfits, reloads and recovery poses. A scan counts proper triangle crossings at sampled frames. Occlusion, physics between samples, tangency, coplanar overlap and full containment require separate checks.
+
+The [MIT license](LICENSE) covers repository tools, documentation and synthetic examples. The separately distributed character package and third-party dependencies are outside that grant.

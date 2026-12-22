@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kks-motion-lab"
+version = "0.1.0"
+description = "Offline mesh intersection and motion checks for Koikatsu Sunshine character workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "AriannaHeartbe1l"}]
+dependencies = []
+keywords = ["animation", "mesh", "koikatsu-sunshine", "blender", "collision"]
+
+[project.urls]
+Repository = "https://github.com/AriannaHeartbe1l/kks-motion-lab"
+Issues = "https://github.com/AriannaHeartbe1l/kks-motion-lab/issues"
+
+[project.scripts]
+kks-motion-lab = "kks_motion_lab.cli:main"
+
+[tool.setuptools]
+packages = ["kks_motion_lab"]

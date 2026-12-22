@@ -1,40 +1,50 @@
 # KKS Motion Lab
 
-**[Start with an agent-ready brief](START_HERE.md)** · [Download the repository](https://github.com/AriannaHeartbe1l/kks-motion-lab/archive/refs/heads/main.zip)
+[English](README.en.md) · [glm 1.2.10 发行页](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [安装与回退](docs/glm.md)
 
-[简体中文](README.zh-CN.md) · [glm 1.2.10 for Windows](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [Setup and rollback](docs/glm.md)
+把角色设定或参考图交给自己的 Agent，从角色初模、动作复查一直做到恋活 Sunshine 本体验收。
 
-Find the original animation frames where a garment crosses a second surface. Compare a revision with its baseline, check the motion data that drove it, and take a short list of frames back to Koikatsu Sunshine.
+## 直接发给 Agent
 
-**Looking for the character?** [Download glm 1.2.10](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip). The player ZIP contains the card and five matching plugins. The [setup guide](docs/glm.md) lists the external dependencies.
+**[打开免安装工作流](START_HERE.md)**　·　[下载完整工具源码](https://github.com/AriannaHeartbe1l/kks-motion-lab/archive/refs/heads/main.zip)
 
-## Try a regression in 30 seconds
+把下面这段和参考图一起发给 Agent，改掉角色描述即可。生成建模方案无需安装任何工具。Agent 读不了 GitHub 时，直接附上 `START_HERE.md`。
 
-Clone or download this repository. From its root, run these commands with Python 3.11 or newer. The core uses only the standard library.
+> 请阅读 https://github.com/AriannaHeartbe1l/kks-motion-lab/blob/main/START_HERE.md ，按这套流程做我的角色。保留参考图的眼型、发型和服装配色，先出正面、斜侧、侧面的头部方案，再做比例初模。重点检查抬膝、转身和换装恢复。给我中间结果，注明还没有做过的实机检查。
+
+只需任务书时读到这里即可。下面是角色包和需要处理真实文件时可用的工具。
+
+**找角色卡请下载 [glm 1.2.10 完整安装包](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip)**。内含长短裙两套服装、角色卡和五个配套插件。外部依赖见[安装说明](docs/glm.md)。
+
+## 30 秒跑一个复查案例
+
+在仓库根目录使用 Python 3.11 或更新版本。核心命令只用标准库，无需启动游戏。
 
 ```sh
 python -m kks_motion_lab demo --html review.html
 python -m kks_motion_lab compare examples/before.json examples/after.json
 ```
 
-| Source frame | Before | After | What to inspect |
+用浏览器打开 `review.html`。合成样例有五个采样帧，最值得回看的有三个。
+
+| 原帧 | 修前相交面配对 | 修后相交面配对 | 结果 |
 | ---: | ---: | ---: | --- |
-| 7 | 2 | 0 | The initial fold clears |
-| 15 | 12 | 0 | The previous peak clears |
-| 28 | 0 | 1 | A new crossing appears during recovery |
+| 7 | 2 | 0 | 起始折叠处已分开 |
+| 15 | 12 | 0 | 原峰值已消除 |
+| 28 | 0 | 1 | 回程新增穿模 |
 
-Open `review.html` locally. The comparison checks each sampled frame separately. A lower total can hide a new defect. The five sampled frames in this example are synthetic.
+只看总数容易漏掉第 28 帧。保留原帧号，可以直接回到有问题的姿势。
 
-## Tools
+## 从动作库到实机复查
 
-| Task | Entry point |
+| 环节 | 代码入口 |
 | --- | --- |
-| Check a local motion library | [KCP1 index, reference pose, bindings and shard validation](kks_motion_lab/pack.py) |
-| Align a runtime capture | [Bone paths, original times and quaternion sign handling](kks_motion_lab/pose.py) |
-| Export two deformed surfaces | [Blender adapter](adapters/blender_export.py) |
-| Locate crossings | [Refitted triangle trees](kks_motion_lab/geometry.py) and [frame comparisons](kks_motion_lab/scan.py) |
-| Review results | [Offline HTML report](kks_motion_lab/report.py) · [Examples](examples/README.md) |
-| Check the player download | [glm integrity checker](adapters/verify_glm.py) |
+| 动作库 | [KCP1 索引、骨表、绑定与分片校验](kks_motion_lab/pack.py) |
+| 运行姿态 | [按完整骨路径匹配，校验时间与四元数](kks_motion_lab/pose.py) |
+| 建模与采样 | [Blender 导出两个变形后的网格](adapters/blender_export.py) |
+| 穿模定位 | [三角面包围盒树](kks_motion_lab/geometry.py) · [逐帧比较](kks_motion_lab/scan.py) |
+| 结果回看 | [离线 HTML 报告](kks_motion_lab/report.py) · [命令与示例](examples/README.md) |
+| 角色安装 | [glm 整包与六个安装文件校验](adapters/verify_glm.py) |
 
 ```sh
 python -m kks_motion_lab scan examples/before.json --json
@@ -43,10 +53,10 @@ python -m kks_motion_lab pack PATH_TO_LIBRARY --deep
 python -m unittest discover -s tests
 ```
 
-The `pack` command reads a local KCP1 directory. Game and mod motions are not bundled. See [examples](examples/README.md) for the formats and Blender command.
+`pack` 读取已有 KCP1 目录。游戏及第三方 MOD 的动作原件不随库提供。
 
-## Interpretation
+## 怎样验收
 
-Use the main game for visual acceptance. Studio is an additional view. Test the character's own outfits, reloads and recovery poses. A scan counts proper triangle crossings at sampled frames. Occlusion, physics between samples, tangency, coplanar overlap and full containment require separate checks.
+先看 KKS 本体，工作室用于补查。范围限角色自带服装与配饰。复看目标帧、相邻部件、重载和回正。数值检测只统计所采帧的三角面穿越，遮挡、帧间物理、贴边、共面重叠和完整包裹仍需另查。
 
-The [MIT license](LICENSE) covers repository tools, documentation and synthetic examples. The separately distributed character package and third-party dependencies are outside that grant.
+[MIT 许可证](LICENSE)适用于仓库中的工具源码、文档和合成示例。单独发布的角色包及第三方依赖不在此授权范围内。

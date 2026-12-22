@@ -6,6 +6,7 @@
 !/LICENSE
 !/README.md
 !/README.zh-CN.md
+!/README.en.md
 !/CONTRIBUTING.md
 !/pyproject.toml
 !/kks_motion_lab/*.py
@@ -29,9 +30,4 @@ private/
 .env*
 !/START_HERE.md
 !/AGENTS.md
-!/KKS-Motion-Lab.html
-!/web/*.js
-!/web/*.html
-!/web/*.css
 !/tools/*.py
-!/tests/*.js

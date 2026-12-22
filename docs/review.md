@@ -1,8 +1,10 @@
 # KKS 本体复验与返修
 
-[工作流入口](../START_HERE.md) · [建模](modeling.md) · [动作库](motions.md) · [复查表](../examples/review.csv)
+[工作流入口](../START_HERE.md) · [建模](modeling.md) · [动作库](motions.md) · [自动回归](runtime.md) · [Bug 清单](../BUGS.md) · [复查表](../examples/review.csv)
 
 角色卡被识别、组件初始化、身体绑定、画面正常是四件事。给每一步分别留证。优先检查游戏本体，工作室用于补看机位。
+
+拿到 `regress` 结果后，建议先看 `summary.json` 的覆盖缺项，再从 `findings.csv` 找到新增异常和原帧。自动化按套装加载并记录姿态与指定网格。下面的部件组合、重载、回正和本体目视由使用者的 Agent 另行复验。
 
 ## 从哪里开始
 

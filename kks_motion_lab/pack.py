@@ -1,6 +1,7 @@
 """Read-only KCP1 directory checks for an existing, locally held motion library."""
 
 import gzip
+import hashlib
 import json
 import re
 import struct
@@ -48,6 +49,8 @@ def width_of(attr, kind):
 def check_record(blob, row, path_ids):
     """Validate one decompressed record, without sampling or exporting its curves."""
     require(len(blob) == row["len"] and blob[:4] == b"KCP1", "bad KCP1 length or magic")
+    if "recordSha256" in row:
+        require(hashlib.sha256(blob).hexdigest() == row["recordSha256"], "motion record digest mismatch")
     pos = 4
 
     def read(n):
@@ -96,6 +99,13 @@ def open_pack(root):
                 and path.is_file(), "expected a regular file inside the library")
         return path
 
+    if (folder / "extraction.json").exists():
+        info = obj(load(local("extraction.json")), "extraction metadata")
+        for field, file in (("indexSha256", "index.json"), ("skeletonSha256", "skeleton.json")):
+            if field in info:
+                with local(file).open("rb") as stream:
+                    require(hashlib.file_digest(stream, "sha256").hexdigest() == info[field],
+                            f"source extraction report does not match {file}")
     rows = load(local("index.json"))
     groups = _index(rows)
     skeleton = obj(load(local("skeleton.json")), "skeleton")

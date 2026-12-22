@@ -36,3 +36,6 @@ private/
 !/examples/qc/skeleton.json
 !/examples/qc/data/
 !/examples/qc/data/local_01.bin.gz
+!/BUGS.md
+!/kks_motion_lab/runtime/*.cs
+!/tests/RuntimeSmoke.cs

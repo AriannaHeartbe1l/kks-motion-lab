@@ -2,7 +2,9 @@
 
 **简体中文** · [English](README.en.md) · [glm 1.2.10 发行页](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [安装与回退](docs/glm.md)
 
-把角色设定或参考图交给自己的 Agent，从角色初模、动作复查一直做到恋活 Sunshine 本体验收。
+把角色设定或参考图交给自己的 Agent。Agent 负责建模和返修，仓库提供从本地游戏提取动作、驱动 Koikatsu Sunshine 本体回放和逐帧比较的工具。
+
+**[建库与本体回归](docs/runtime.md)**　·　**[独立 Bug 清单，28 个调试场景](BUGS.md)**　·　[本体目视验收](docs/review.md)
 
 ## 直接发给 Agent
 
@@ -15,6 +17,7 @@
 | 你手上的材料 | Agent 应从哪里开始 |
 | --- | --- |
 | 一句话、单张图、三视图或现成模型 | [选制作路线，拆出脸、比例、服装与骨架](docs/modeling.md) |
+| 已有游戏和角色卡，准备自动回放 | [提取本机动作，先播一段，再按套装、网格对和原帧回归](docs/runtime.md) |
 | 已有初模，准备检查穿模 | [按动作 ID 和原帧复查](docs/motions.md) |
 | 已经进游戏，出现身体错位、衣片漂移或回正失败 | [本体复验与 16 步换装检查](docs/review.md) · [复查记录模板](examples/review.csv) |
 
@@ -27,6 +30,24 @@
 [8 段自制检查动作](examples/qc)　·　[动作 ID 与重点帧](docs/motions.md)　·　[建库与读取代码](kks_motion_lab/library.py)
 
 内含呼吸、左右抬膝、下蹲、双臂上举、扭腰、转身急停与原地行走，共 488 帧。Agent 可以直接按照动作表安排复查，也能读取实际分片。已备好本地动作库时，可按完整 ID 和原帧取样。
+
+## 从本机游戏建库和自动回归
+
+[完整操作步骤](docs/runtime.md) · [提取器](kks_motion_lab/extract.py) · [Windows 启动器](kks_motion_lab/replay.py) · [本体驱动源码](kks_motion_lab/runtime) · [逐帧比较](kks_motion_lab/results.py)
+
+以下命令从仓库根目录运行。PowerShell 变量 `$game` 指向游戏目录，`$card` 指向实际 KKS 角色卡。每次用新的输出目录。
+
+```powershell
+python -m kks_motion_lab extract "$game" --inventory
+python -m pip install ".[extract]"
+python -m kks_motion_lab extract "$game" --out motions-local
+python -m kks_motion_lab regress motions-local --all --prepare-only --out plan-all
+python -m kks_motion_lab regress motions-local --game "$game" --card "$card" --take 1 --out first-run
+```
+
+- 提取覆盖本机 v1 女角动作目录和匹配的 ZIPMOD，`--native-only` 可只读本体。UnityPy 用于解析游戏资源。
+- 自动回归需要 Windows KKS、BepInEx 5、卡片依赖和 C# 编译器。先核对首段的 `renderers.tsv`，再用 `--pair` 测指定网格，用 `--baseline` 对照旧版。支持单段、分片与全库播放。
+- 通用驱动已通过游戏引用编译与模拟流程测试，Windows 本体实测仍待完成。结果留出目视复验，由使用者的 Agent 根据 [Bug 清单](BUGS.md) 调整模型并复跑。
 
 ## 30 秒跑一个复查案例
 
@@ -51,10 +72,11 @@ python -m kks_motion_lab compare examples/before.json examples/after.json
 
 | 环节 | 代码入口 |
 | --- | --- |
-| 初模与服装变体 | [比较两份 GLB 的网格、骨架、形态和部件变化](kks_motion_lab/model.py) |
+| 初模指导与服装变体核对 | [比较两份 GLB 的网格、骨架、形态和部件变化](kks_motion_lab/model.py) |
+| 本体提取与回归 | [提取动作](kks_motion_lab/extract.py) · [回放计划](kks_motion_lab/plan.py) · [本体驱动](kks_motion_lab/runtime) · [回归报告](kks_motion_lab/results.py) |
 | 动作库 | [KCP1 索引、骨表、绑定与分片校验](kks_motion_lab/pack.py) |
 | 运行姿态 | [按完整骨路径匹配，校验时间与四元数](kks_motion_lab/pose.py) |
-| 建模与采样 | [Blender 导出两个变形后的网格](adapters/blender_export.py) |
+| 模型采样 | [Blender 导出两个变形后的网格](adapters/blender_export.py) |
 | 穿模定位 | [三角面包围盒树](kks_motion_lab/geometry.py) · [逐帧比较](kks_motion_lab/scan.py) |
 | 结果回看 | [复查报告](kks_motion_lab/report.py) · [命令与示例](examples/README.md) |
 | 角色安装 | [glm 整包与六个安装文件校验](adapters/verify_glm.py) |

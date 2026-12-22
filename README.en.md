@@ -16,7 +16,7 @@ Attach [START_HERE.md](START_HERE.md) and a short description or reference image
 
 ## Production workflow
 
-[Character setup](docs/modeling.md) · [Motion checks](docs/motions.md) · [In-game regression plan](docs/review.md) · [Review CSV](examples/review.csv)
+[Character setup](docs/modeling.md) · [Motion checks](docs/motions.md) · [Main-game automation](docs/runtime.md) · [Debugging checklist](BUGS.md) · [Visual acceptance](docs/review.md) · [Review CSV](examples/review.csv)
 
 The detailed workflow is in Simplified Chinese. Ask your agent to follow the brief in your preferred language. A description or one reference image is enough to plan the first pass. Additional tools depend on the target format.
 
@@ -26,12 +26,28 @@ The detailed workflow is in Simplified Chinese. Ask your agent to follow the bri
 
 Check 488 frames on a synthetic 20-joint skeleton, or use your own local library. The fixtures cover breathing, left and right knee lifts, a squat, a reach, a twist, a turn with a hold and an in-place walk.
 
+## Extract and drive the main game
+
+Your agent builds the character and makes any mesh, weight or physics changes. The tools collect evidence for those decisions. Set `$game` to the game directory and `$card` to the KKS card in PowerShell. Use new output folders.
+
+```powershell
+python -m kks_motion_lab extract "$game" --inventory
+python -m pip install ".[extract]"
+python -m kks_motion_lab extract "$game" --out motions-local
+python -m kks_motion_lab regress motions-local --all --prepare-only --out plan-all
+python -m kks_motion_lab regress motions-local --game "$game" --card "$card" --take 1 --out first-run
+```
+
+The extractor reads installed v1 female motion bundles and matching ZIPMOD entries. Use `--native-only` to skip mods. Live runs require Windows KKS, BepInEx 5, the card's dependencies and a C# compiler. The launcher compiles the bundled source against your game, runs the main executable in batch mode, checks receipts and removes its unchanged temporary driver after exit.
+
+Start with `first-run/renderers.tsv`, select two active surfaces using `--pair`, and compare identical selections with `--baseline`. Recheck existing evidence with `review-run`. See the [walkthrough](docs/runtime.md) and [28 troubleshooting cases](BUGS.md). The driver has been compiled against game references and tested with synthetic data and a simulated player. Validation in a Windows KKS installation is pending. Review flagged frames visually in the main game.
+
 ## Try a regression in 30 seconds
 
 Clone or download this repository. From its root, run these commands with Python 3.11 or newer. The core uses only the standard library.
 
 ```sh
-python -m kks_motion_lab demo --html review.html
+python -m kks_motion_lab pack examples/qc --deep
 python -m kks_motion_lab compare examples/before.json examples/after.json
 ```
 
@@ -41,7 +57,7 @@ python -m kks_motion_lab compare examples/before.json examples/after.json
 | 15 | 12 | 0 | The previous peak clears |
 | 28 | 0 | 1 | A new crossing appears during recovery |
 
-Open `review.html` locally. The comparison checks each sampled frame separately. A lower total can hide a new defect. The five sampled frames in this example are synthetic.
+The comparison checks each sampled frame separately. A lower total can hide a new defect. The five sampled frames in this example are synthetic.
 
 ## Tools
 

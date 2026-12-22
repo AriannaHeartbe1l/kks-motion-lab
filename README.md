@@ -1,12 +1,12 @@
 # KKS Motion Lab
 
-[English](README.en.md) · [glm 1.2.10 发行页](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [安装与回退](docs/glm.md)
+**简体中文** · [English](README.en.md) · [glm 1.2.10 发行页](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/tag/glm-v1.2.10) · [安装与回退](docs/glm.md)
 
 把角色设定或参考图交给自己的 Agent，从角色初模、动作复查一直做到恋活 Sunshine 本体验收。
 
 ## 直接发给 Agent
 
-**[打开免安装工作流](START_HERE.md)**　·　[下载完整工具源码](https://github.com/AriannaHeartbe1l/kks-motion-lab/archive/refs/heads/main.zip)
+**[打开免安装工作流](START_HERE.md)**　·　[看一份填写示例](docs/agent-example.md)　·　[下载完整工具源码](https://github.com/AriannaHeartbe1l/kks-motion-lab/archive/refs/heads/main.zip)
 
 把下面这段和参考图一起发给 Agent，改掉角色描述即可。生成建模方案无需安装任何工具。Agent 读不了 GitHub 时，直接附上 `START_HERE.md`。
 
@@ -17,6 +17,8 @@
 | 一句话、单张图、三视图或现成模型 | [选制作路线，拆出脸、比例、服装与骨架](docs/modeling.md) |
 | 已有初模，准备检查穿模 | [按动作 ID 和原帧复查](docs/motions.md) |
 | 已经进游戏，出现身体错位、衣片漂移或回正失败 | [本体复验与 16 步换装检查](docs/review.md) · [复查记录模板](examples/review.csv) |
+
+只用游戏本体时，Agent 先按角色编辑器现有能力给方案。自建网格和依赖插件的角色包走单独的接入流程。
 
 **找角色卡请下载 [glm 1.2.10 完整安装包](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip)**。内含长短裙两套服装、角色卡和五个配套插件。外部依赖见[安装说明](docs/glm.md)。
 

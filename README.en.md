@@ -8,6 +8,12 @@ Find the original animation frames where a garment crosses a second surface. Com
 
 **Looking for the character?** [Download glm 1.2.10](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip). The player ZIP contains the card and five matching plugins. The [setup guide](docs/glm.md) lists the external dependencies.
 
+## Give this to your agent
+
+Attach [START_HERE.md](START_HERE.md) and a short description or reference image. This planning step requires no installation. For an example of a game-only request, see the [worked brief](docs/agent-example.md).
+
+> Follow the attached workflow in English. Preserve the expression and silhouette in my reference. Start with front, three-quarter and side views of the same head. Use the existing KKS editor first. Record which details are guesses, which parts need custom assets and which poses still need to be checked in the main game.
+
 ## Production workflow
 
 [Character setup](docs/modeling.md) · [Motion checks](docs/motions.md) · [In-game regression plan](docs/review.md) · [Review CSV](examples/review.csv)

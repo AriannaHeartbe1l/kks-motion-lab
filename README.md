@@ -16,7 +16,7 @@
 | --- | --- |
 | 一句话、单张图、三视图或现成模型 | [选制作路线，拆出脸、比例、服装与骨架](docs/modeling.md) |
 | 已有初模，准备检查穿模 | [按动作 ID 和原帧复查](docs/motions.md) |
-| 已经进游戏，出现身体错位、衣片漂移或回正失败 | [本体复验与 16 步换装检查](docs/review.md) · [空白复查表](examples/review.csv) |
+| 已经进游戏，出现身体错位、衣片漂移或回正失败 | [本体复验与 16 步换装检查](docs/review.md) · [复查记录模板](examples/review.csv) |
 
 **找角色卡请下载 [glm 1.2.10 完整安装包](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip)**。内含长短裙两套服装、角色卡和五个配套插件。外部依赖见[安装说明](docs/glm.md)。
 
@@ -45,15 +45,16 @@ python -m kks_motion_lab compare examples/before.json examples/after.json
 
 只看总数容易漏掉第 28 帧。保留原帧号，可以直接回到有问题的姿势。
 
-## 从动作库到实机复查
+## 从初模到实机复查
 
 | 环节 | 代码入口 |
 | --- | --- |
+| 初模与服装变体 | [比较两份 GLB 的网格、骨架、形态和部件变化](kks_motion_lab/model.py) |
 | 动作库 | [KCP1 索引、骨表、绑定与分片校验](kks_motion_lab/pack.py) |
 | 运行姿态 | [按完整骨路径匹配，校验时间与四元数](kks_motion_lab/pose.py) |
 | 建模与采样 | [Blender 导出两个变形后的网格](adapters/blender_export.py) |
 | 穿模定位 | [三角面包围盒树](kks_motion_lab/geometry.py) · [逐帧比较](kks_motion_lab/scan.py) |
-| 结果回看 | [离线 HTML 报告](kks_motion_lab/report.py) · [命令与示例](examples/README.md) |
+| 结果回看 | [复查报告](kks_motion_lab/report.py) · [命令与示例](examples/README.md) |
 | 角色安装 | [glm 整包与六个安装文件校验](adapters/verify_glm.py) |
 
 ```sh

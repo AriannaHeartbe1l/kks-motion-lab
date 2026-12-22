@@ -7,6 +7,7 @@ import zlib
 
 from . import __version__
 from .library import build, sample
+from .model import inspect_model
 from .motions import ACTIONS, clip as synthetic_clip
 from .pack import check_pack
 from .pose import align
@@ -20,6 +21,9 @@ def parser():
     root = argparse.ArgumentParser(prog="kks-motion-lab", description=__doc__)
     root.add_argument("--version", action="version", version=__version__)
     commands = root.add_subparsers(dest="command", required=True)
+    model = commands.add_parser("model", help="inspect a GLB or compare two outfit variants")
+    model.add_argument("baseline", type=Path)
+    model.add_argument("candidate", type=Path, nargs="?")
     demo = commands.add_parser("demo", help="compare two built-in synthetic samples")
     single = commands.add_parser("scan", help="check two animated surfaces")
     single.add_argument("sequence", type=Path)
@@ -56,7 +60,9 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
-        if args.command == "align":
+        if args.command == "model":
+            report = inspect_model(args.baseline, args.candidate)
+        elif args.command == "align":
             aligned, report = align(load(args.clip), load(args.capture))
             if args.out:
                 save_new(args.out, dump(aligned))

@@ -47,3 +47,19 @@ python adapters/verify_glm.py glm-KKS-1.2.10-3D.zip
 SHA-256 · `63f20a9f6caf0d44e16270561f87f11e7dcf5dbc491ccdc2f61bb733fdb5c22e`
 
 The repository's MIT license covers the published tool source and documentation. The separate character package and third-party dependencies are outside that grant.
+
+## 对照本机安装目录
+
+Windows 自带的 PowerShell 可以先检查整包摘要。把当前目录切到下载位置，再执行下面的命令。
+
+```powershell
+Get-FileHash -LiteralPath ".\glm-KKS-1.2.10-3D.zip" -Algorithm SHA256
+```
+
+已经有 Python 3.11+ 时，可以用主分支中的校验器比对安装后的六个文件。将示例目录替换成实际游戏根目录。
+
+```powershell
+python adapters/verify_glm.py ".\glm-KKS-1.2.10-3D.zip" --game ".\KKS"
+```
+
+检查只读。脚本逐项报告缺失、与分发原件不同、同名插件存在多份的情况。用户在游戏内另存或修改原卡也会改变文件摘要。请保留自行修改过的卡片。目录对比不检测 DLL 是否已被游戏加载，仍需重启、确认本体日志和画面。

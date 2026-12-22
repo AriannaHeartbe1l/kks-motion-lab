@@ -41,6 +41,7 @@ Open `review.html` locally. The comparison checks each sampled frame separately.
 
 | Task | Entry point |
 | --- | --- |
+| Inspect a model or two variants | [GLB rig, geometry and morph differences](kks_motion_lab/model.py) |
 | Check a local motion library | [KCP1 index, reference pose, bindings and shard validation](kks_motion_lab/pack.py) |
 | Align a runtime capture | [Bone paths, original times and quaternion sign handling](kks_motion_lab/pose.py) |
 | Export two deformed surfaces | [Blender adapter](adapters/blender_export.py) |

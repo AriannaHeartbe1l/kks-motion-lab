@@ -8,6 +8,12 @@ Find the original animation frames where a garment crosses a second surface. Com
 
 **Looking for the character?** [Download glm 1.2.10](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip). The player ZIP contains the card and five matching plugins. The [setup guide](docs/glm.md) lists the external dependencies.
 
+## Motion library
+
+[Eight authored test motions](examples/qc) · [Frame guide and commands](docs/motions.md) · [KCP1 reader and writer](kks_motion_lab/library.py)
+
+Check 488 frames on a synthetic 20-joint skeleton, or use your own local library. The fixtures cover breathing, left and right knee lifts, a squat, a reach, a twist, a turn with a hold and an in-place walk.
+
 ## Try a regression in 30 seconds
 
 Clone or download this repository. From its root, run these commands with Python 3.11 or newer. The core uses only the standard library.
@@ -39,7 +45,7 @@ Open `review.html` locally. The comparison checks each sampled frame separately.
 ```sh
 python -m kks_motion_lab scan examples/before.json --json
 python -m kks_motion_lab align examples/clip.json examples/capture.json --out aligned.json
-python -m kks_motion_lab pack PATH_TO_LIBRARY --deep
+python -m kks_motion_lab sample examples/qc squat --frames 0 15 30 45 60 --out focus.json
 python -m unittest discover -s tests
 ```
 

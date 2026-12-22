@@ -41,6 +41,10 @@ def _index(rows):
     return groups
 
 
+def width_of(attr, kind):
+    return {1: 3, 2: 4, 3: 3, 4: 3}.get(attr, 1) if kind == 4 else 1
+
+
 def check_record(blob, row, path_ids):
     """Validate one decompressed record, without sampling or exporting its curves."""
     require(len(blob) == row["len"] and blob[:4] == b"KCP1", "bad KCP1 length or magic")
@@ -68,19 +72,22 @@ def check_record(blob, row, path_ids):
     count = integer()
     require(count == row["bindings"], "wrong number of bindings")
     width = missing = 0
-    for path, attr, kind, _ in struct.iter_unpack("<IBBH", read(count * 8)):
+    bindings = read(count * 8)
+    for path, attr, kind, _ in struct.iter_unpack("<IBBH", bindings):
         missing += int(path not in path_ids)
-        width += {1: 3, 2: 4, 3: 3, 4: 3}.get(attr, 1) if kind == 4 else 1
+        width += width_of(attr, kind)
     require(missing == row["unknownBindings"], "unknown binding count mismatch")
     require(width == meta["s"] + meta["d"] + meta["dc"], "curve width mismatch")
+    curves = []
     for expected in (None, meta["d"] * meta["frames"], meta["dc"]):
         count = integer()
         require(expected is None or count == expected, "curve length mismatch")
-        read(count * 4)
+        curves.append(read(count * 4))
     require(pos == len(blob), "trailing KCP1 data")
+    return meta, bindings, curves
 
 
-def check_pack(root, *, deep=False):
+def open_pack(root):
     folder = Path(root).resolve(strict=True)
 
     def local(name):
@@ -96,6 +103,11 @@ def check_pack(root, *, deep=False):
     validate_channels(obj(skeleton.get("rest"), "rest"), len(paths))
     path_ids = {zlib.crc32(p.encode("utf-8")) & 0xFFFFFFFF for p in paths}
     require(len(paths) == len(path_ids), "ambiguous path identifiers")
+    return rows, groups, skeleton, path_ids, local
+
+
+def check_pack(root, *, deep=False):
+    rows, groups, skeleton, path_ids, local = open_pack(root)
     if deep:
         for name, records in groups.items():
             with gzip.open(local(f"data/{name}.bin.gz"), "rb") as stream:
@@ -107,5 +119,5 @@ def check_pack(root, *, deep=False):
                 require(not stream.read(1), f"{name}: extra data after final record")
     return {"schema": "kks-pack-check-1", "deep": deep, "clips": len(rows),
             "frames": sum(r["frames"] for r in rows), "shards": len(groups),
-            "bones": len(paths), "emptyClips": sum(r["frames"] == 0 for r in rows),
+            "bones": len(skeleton["bones"]), "emptyClips": sum(r["frames"] == 0 for r in rows),
             "clipsWithUnknownBindings": sum(r["unknownBindings"] > 0 for r in rows)}

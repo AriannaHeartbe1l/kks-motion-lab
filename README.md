@@ -16,16 +16,22 @@
 
 **找角色卡请下载 [glm 1.2.10 完整安装包](https://github.com/AriannaHeartbe1l/kks-motion-lab/releases/download/glm-v1.2.10/glm-KKS-1.2.10-3D.zip)**。内含长短裙两套服装、角色卡和五个配套插件。外部依赖见[安装说明](docs/glm.md)。
 
+## 动作库
+
+[8 段自制检查动作](examples/qc)　·　[动作 ID 与重点帧](docs/motions.md)　·　[建库与读取代码](kks_motion_lab/library.py)
+
+内含呼吸、左右抬膝、下蹲、双臂上举、扭腰、转身急停与原地行走，共 488 帧。Agent 可以直接按照动作表安排复查，也能读取实际分片。已备好本地动作库时，可按完整 ID 和原帧取样。
+
 ## 30 秒跑一个复查案例
 
 在仓库根目录使用 Python 3.11 或更新版本。核心命令只用标准库，无需启动游戏。
 
 ```sh
-python -m kks_motion_lab demo --html review.html
+python -m kks_motion_lab pack examples/qc --deep
 python -m kks_motion_lab compare examples/before.json examples/after.json
 ```
 
-用浏览器打开 `review.html`。合成样例有五个采样帧，最值得回看的有三个。
+第一条检查自制动作库，第二条比较两个网格版本。五个采样帧中有三个值得回看。
 
 | 原帧 | 修前相交面配对 | 修后相交面配对 | 结果 |
 | ---: | ---: | ---: | --- |
@@ -49,7 +55,7 @@ python -m kks_motion_lab compare examples/before.json examples/after.json
 ```sh
 python -m kks_motion_lab scan examples/before.json --json
 python -m kks_motion_lab align examples/clip.json examples/capture.json --out aligned.json
-python -m kks_motion_lab pack PATH_TO_LIBRARY --deep
+python -m kks_motion_lab sample examples/qc squat --frames 0 15 30 45 60 --out focus.json
 python -m unittest discover -s tests
 ```
 

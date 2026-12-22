@@ -6,6 +6,8 @@ import sys
 import zlib
 
 from . import __version__
+from .library import build, sample
+from .motions import ACTIONS, clip as synthetic_clip
 from .pack import check_pack
 from .pose import align
 from .report import html_report, text_report
@@ -38,6 +40,16 @@ def parser():
     library = commands.add_parser("pack", help="check a local KCP1 directory")
     library.add_argument("folder", type=Path)
     library.add_argument("--deep", action="store_true", help="read and validate each shard")
+    fixtures = commands.add_parser("fixtures", help="create eight original synthetic motion clips")
+    fixtures.add_argument("--out", required=True, type=Path, metavar="NEW_DIRECTORY")
+    create = commands.add_parser("build", help="build a KCP1 library from dense pose clips")
+    create.add_argument("clips", nargs="+", type=Path)
+    create.add_argument("--out", required=True, type=Path, metavar="NEW_DIRECTORY")
+    read = commands.add_parser("sample", help="sample a KCP1 clip by full ID")
+    read.add_argument("folder", type=Path)
+    read.add_argument("clip_id")
+    read.add_argument("--frames", nargs="+", type=int, help="increasing frame IDs")
+    read.add_argument("--out", type=Path, required=True, metavar="NEW_FILE")
     return root
 
 
@@ -48,6 +60,15 @@ def main(argv=None):
             aligned, report = align(load(args.clip), load(args.capture))
             if args.out:
                 save_new(args.out, dump(aligned))
+        elif args.command == "fixtures":
+            report = build((synthetic_clip(k) for k in ACTIONS), args.out)
+        elif args.command == "build":
+            report = build((load(p) for p in args.clips), args.out)
+        elif args.command == "sample":
+            clip = sample(args.folder, args.clip_id, args.frames)
+            save_new(args.out, dump(clip))
+            report = {"schema": "kks-sample-1", "clip": args.clip_id,
+                      "samples": len(clip["frames"]), **clip["notes"]}
         elif args.command == "pack":
             report = check_pack(args.folder, deep=args.deep)
         elif args.command == "demo":

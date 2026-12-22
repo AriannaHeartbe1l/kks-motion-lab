@@ -31,3 +31,8 @@ private/
 !/START_HERE.md
 !/AGENTS.md
 !/tools/*.py
+!/examples/qc/
+!/examples/qc/index.json
+!/examples/qc/skeleton.json
+!/examples/qc/data/
+!/examples/qc/data/local_01.bin.gz

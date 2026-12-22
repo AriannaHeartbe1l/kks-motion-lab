@@ -1,0 +1,432 @@
+{
+  "bones": [
+    {
+      "path": "root",
+      "name": "root",
+      "parent": -1
+    },
+    {
+      "path": "root/hips",
+      "name": "hips",
+      "parent": 0
+    },
+    {
+      "path": "root/hips/spine",
+      "name": "spine",
+      "parent": 1
+    },
+    {
+      "path": "root/hips/spine/chest",
+      "name": "chest",
+      "parent": 2
+    },
+    {
+      "path": "root/hips/spine/chest/neck",
+      "name": "neck",
+      "parent": 3
+    },
+    {
+      "path": "root/hips/spine/chest/neck/head",
+      "name": "head",
+      "parent": 4
+    },
+    {
+      "path": "root/hips/spine/chest/upperArm.L",
+      "name": "upperArm.L",
+      "parent": 3
+    },
+    {
+      "path": "root/hips/spine/chest/upperArm.L/forearm.L",
+      "name": "forearm.L",
+      "parent": 6
+    },
+    {
+      "path": "root/hips/spine/chest/upperArm.L/forearm.L/hand.L",
+      "name": "hand.L",
+      "parent": 7
+    },
+    {
+      "path": "root/hips/thigh.L",
+      "name": "thigh.L",
+      "parent": 1
+    },
+    {
+      "path": "root/hips/thigh.L/shin.L",
+      "name": "shin.L",
+      "parent": 9
+    },
+    {
+      "path": "root/hips/thigh.L/shin.L/foot.L",
+      "name": "foot.L",
+      "parent": 10
+    },
+    {
+      "path": "root/hips/thigh.L/shin.L/foot.L/toe.L",
+      "name": "toe.L",
+      "parent": 11
+    },
+    {
+      "path": "root/hips/spine/chest/upperArm.R",
+      "name": "upperArm.R",
+      "parent": 3
+    },
+    {
+      "path": "root/hips/spine/chest/upperArm.R/forearm.R",
+      "name": "forearm.R",
+      "parent": 13
+    },
+    {
+      "path": "root/hips/spine/chest/upperArm.R/forearm.R/hand.R",
+      "name": "hand.R",
+      "parent": 14
+    },
+    {
+      "path": "root/hips/thigh.R",
+      "name": "thigh.R",
+      "parent": 1
+    },
+    {
+      "path": "root/hips/thigh.R/shin.R",
+      "name": "shin.R",
+      "parent": 16
+    },
+    {
+      "path": "root/hips/thigh.R/shin.R/foot.R",
+      "name": "foot.R",
+      "parent": 17
+    },
+    {
+      "path": "root/hips/thigh.R/shin.R/foot.R/toe.R",
+      "name": "toe.R",
+      "parent": 18
+    }
+  ],
+  "rest": {
+    "localPosition": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0.94,
+        0
+      ],
+      [
+        0,
+        0.16,
+        0
+      ],
+      [
+        0,
+        0.22,
+        0
+      ],
+      [
+        0,
+        0.14,
+        0
+      ],
+      [
+        0,
+        0.1,
+        0
+      ],
+      [
+        0.18,
+        0.08,
+        0
+      ],
+      [
+        0,
+        -0.27,
+        0
+      ],
+      [
+        0,
+        -0.24,
+        0
+      ],
+      [
+        0.09,
+        0,
+        0
+      ],
+      [
+        0,
+        -0.44,
+        0
+      ],
+      [
+        0,
+        -0.43,
+        0
+      ],
+      [
+        0,
+        -0.07,
+        0.15
+      ],
+      [
+        -0.18,
+        0.08,
+        0
+      ],
+      [
+        0,
+        -0.27,
+        0
+      ],
+      [
+        0,
+        -0.24,
+        0
+      ],
+      [
+        -0.09,
+        0,
+        0
+      ],
+      [
+        0,
+        -0.44,
+        0
+      ],
+      [
+        0,
+        -0.43,
+        0
+      ],
+      [
+        0,
+        -0.07,
+        0.15
+      ]
+    ],
+    "localRotation": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        -0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "localScale": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}
